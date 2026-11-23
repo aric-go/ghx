@@ -32,6 +32,7 @@ func newRootCmd() *cobra.Command {
 	}
 	root.SetVersionTemplate("{{with .Name}}{{printf \"%s \" .}}{{end}}{{printf \"version %s\" .Version}}\n")
 	root.SilenceUsage = true
+	root.SilenceErrors = true
 	root.PersistentFlags().BoolP("dry-run", "D", false, "print the request without sending it")
 	root.PersistentFlags().StringP("output", "o", "text", "output format: text|json")
 	root.PersistentFlags().StringP("repo", "R", "", "target repo as owner/repo (default: origin)")

@@ -13,7 +13,7 @@ import (
 )
 
 var (
-	ErrNotFound  = errors.New("http 404")
+	ErrNotFound  = errors.New("not found (404)")
 	ErrScope     = errors.New("token missing repo scope")
 	ErrRateLimit = errors.New("rate limited")
 )
