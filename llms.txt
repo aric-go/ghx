@@ -1,0 +1,49 @@
+ghx — one-line, idempotent repo settings on top of gh.
+
+POSITIONING
+gh is stateless: one repo, one call, no idempotency, many settings only reachable via raw
+gh api. ghx wraps the common ones into verbs that are safe to run twice and previewable.
+
+ENTRY
+main.go -> cmd.Execute(); commands registered in cmd/registerCommands.
+
+COMMANDS (all act on the current repo, overridable with -R owner/repo)
+  ghx status                        alias st   -o json supported
+  ghx visibility [public|private|internal]   alias vis
+  ghx pages [enable|disable|status]          alias pg   flags -b branch -p path -t legacy|workflow
+  ghx topics [list|add|rm]                   alias tp   flag -n/--names (StringSlice)
+  ghx doctor                        alias doc
+
+GLOBAL FLAGS
+  -D, --dry-run     print request, never send it
+  -o, --output      text|json
+  -R, --repo        owner/repo (default: git remote origin)
+
+ARCHITECTURE
+  internal/repo   ParseRemote/Resolve/Ref.Path — scp-like, https, ssh://, Enterprise host
+  internal/ghapi  Client{JSON,Mutate,Exec}; classify(): 404->ErrNotFound,
+                  "Resource not accessible"->ErrScope, "rate limit"->ErrRateLimit
+                  (wait for reset, retry once); *ghapi.Error maps to exit code 2
+  internal/ui     Table (tabwriter) and JSON (2-space indent)
+  cmd/*.go        flags + noop decision only; no HTTP in command bodies
+
+HARD RULES
+  - gh api JSON only; never parse gh human output. Exception: visibility must use
+    "gh repo edit <o/r> --visibility X --accept-visibility-change-consequences".
+  - GET repos/o/r/pages returns 404 when Pages is off; render "disabled", not an error.
+    Same for repos/o/r/actions/permissions.
+  - Idempotent: desired == current -> "already <state>", exit 0, zero requests.
+  - Dry-run: zero network, print "METHOD /path" + indented body.
+  - Exit codes: 0 ok/noop, 1 usage, 2 gh or API failure.
+  - Never add batch/--repos globbing or ghx.yaml declarative apply; that is out of scope.
+
+TEMPLATE CONVENTIONS
+  Cobra + Viper; help text in internal/config/assets/strings.yml (cmd.<name>.short);
+  Aliases for every command; all flags defined via the P family with short names;
+  version injected by -ldflags -X cmd.version; build via justfile; tests table-driven,
+  offline, gh faked through ghapi.Runner.
+
+BUILD AND TEST
+  just start status
+  go test ./...
+  just install

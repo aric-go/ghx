@@ -11,7 +11,7 @@ app:
     |G|H|X|
     +-+-+-+
   welcome: "Welcome to GHX"
-  description: "Go CLI extending gh: idempotent, batchable repo settings as code."
+  description: "Go CLI: one-line, idempotent repo settings on top of gh."
 version:
   help: "Show the version of the application (from nested yaml)"
 cmd:

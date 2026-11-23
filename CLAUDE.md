@@ -64,29 +64,39 @@ go mod verify
 ### 项目结构
 - `main.go` - 入口，调用 `cmd.Execute()`
 - `cmd/` - Cobra 命令定义
-  - `root.go` - 根命令，包含 CLI 初始化
-- `internal/config/` - 配置管理
-  - `config.go` - 基于 Viper 的配置初始化
-- `internal/assets/` - 配置文件
-  - `strings.yml` - 应用字符串与消息
+  - `root.go` - 根命令、全局 flag（`-D` / `-o` / `-R`）、`registerCommands`
+  - `status.go` / `visibility.go` / `pages.go` / `topics.go` / `doctor.go` - 五个仓库级命令
+- `internal/repo/` - origin 解析（scp-like / https / ssh://，含 Enterprise host）
+- `internal/ghapi/` - 唯一 shell out 到 `gh` 的地方：`JSON` / `Mutate` / `Exec`、dry-run、404→`ErrNotFound`
+- `internal/ui/` - 表格与 JSON 渲染
+- `internal/config/` - 基于 Viper 的配置初始化，`assets/strings.yml` 通过 go:embed 打包
 - `dist/` - 编译产物输出目录
 - `justfile` - 任务运行器（构建、运行、上传等）
 - `package.json` - 仅保留 husky 的 npm 生命周期钩子
+- `llms.txt` - 给本地 AI 工具的项目速览（命令面、架构、硬规则）
 
 ### 关键组件
 
-**CLI 框架**：使用 Cobra 管理命令结构，Viper 管理配置
+**CLI 框架**：Cobra 管命令结构，Viper 管文案配置
 
-**构建系统**：使用 NPM 脚本作为任务运行器执行 Go 命令，支持交叉编译
+**构建系统**：justfile 作为任务运行器执行 Go 命令，支持交叉编译
 
 **配置系统**：
-- 通过 Viper 从 `internal/assets/strings.yml` 加载配置
-- 使用 `InitConfig()` 设置配置路径并读取
-- 在命令实现中通过 `viper.GetString()` 等方法访问配置值
+- 通过 Viper 从 `internal/config/assets/strings.yml` 加载配置（go:embed）
+- 使用 `InitConfig()` 读取，`init()` 里重建 rootCmd 以让子命令 Short 文案生效
+- 在命令实现中通过 `viper.GetString()` 访问配置值
+
+**ghx 契约（改代码前必须遵守）**：
+- 幂等：目标状态等于当前状态时打印 `already ...` 并退出 0，不发请求
+- `-D` 酷跑：只打印请求，零网络
+- `404` 即未开启：`GET .../pages` 与 `.../actions/permissions` 的 404 视为 disabled
+- visibility 必须走 `gh repo edit ... --accept-visibility-change-consequences`
+- 退出码：0 成功/已是目标状态，1 参数错误，2 gh 或 API 失败
+- 不做批量、不做 `ghx.yaml` 声明式收敛
 
 **命令结构**：
-- 根命令定义在 `cmd/root.go`
-- 版本号硬编码为 "1.0.0"（根命令中）
+- 根命令定义在 `cmd/root.go`，`registerCommands` 集中注册
+- 版本号通过 ldflags 注入（变量声明保持 `var version = "x.y.z"`，供 vstamp 改写）
 - 欢迎消息和应用描述从配置加载
 
 ### 新增命令
