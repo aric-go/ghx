@@ -23,3 +23,5 @@ cmd:
     short: "Show, enable or disable GitHub Pages for the current repo"
   topics:
     short: "List, add or remove topics of the current repo"
+  doctor:
+    short: "Check gh install, auth scopes, origin remote and rate limit"
