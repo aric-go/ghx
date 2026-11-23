@@ -14,3 +14,6 @@ app:
   description: "Go CLI extending gh: idempotent, batchable repo settings as code."
 version:
   help: "Show the version of the application (from nested yaml)"
+cmd:
+  status:
+    short: "Show visibility, Pages, Actions and topics of the current repo"
