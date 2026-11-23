@@ -1,0 +1,14 @@
+{
+  "name": "@jswork/ghx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go CLI extending gh: idempotent, batchable repo settings as code.",
+  "license": "MIT",
+  "scripts": {
+    "prepare": "husky",
+    "release": "release-it"
+  },
+  "dependencies": {
+    "husky": "^9.1.6"
+  }
+}
