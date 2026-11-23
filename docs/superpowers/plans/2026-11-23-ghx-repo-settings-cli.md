@@ -20,7 +20,7 @@
 - Create: `internal/repo/repo.go`
 - Test: `internal/repo/repo_test.go`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `internal/repo/repo_test.go`:
 
@@ -62,12 +62,12 @@ func TestParseRemoteRejectsGarbage(t *testing.T) {
 }
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `go test ./internal/repo -v`
 Expected: FAIL (undefined: ParseRemote)
 
-- [ ] **Step 3: Write the implementation**
+- [x] **Step 3: Write the implementation**
 
 `internal/repo/repo.go`:
 
@@ -169,12 +169,12 @@ func Resolve(override, dir string) (Ref, error) {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `go test ./internal/repo -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add internal/repo/
@@ -189,7 +189,7 @@ git commit -m "feat(repo): parse origin remote into owner and name"
 - Create: `internal/ghapi/ghapi.go`
 - Test: `internal/ghapi/ghapi_test.go`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `internal/ghapi/ghapi_test.go`:
 
@@ -268,12 +268,12 @@ func TestMutateSendsBodyOnStdin(t *testing.T) {
 }
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `go test ./internal/ghapi -v`
 Expected: FAIL (undefined: Runner, Client, ErrNotFound, ErrScope)
 
-- [ ] **Step 3: Write the implementation**
+- [x] **Step 3: Write the implementation**
 
 `internal/ghapi/ghapi.go`:
 
@@ -441,12 +441,12 @@ func indent(b []byte) string {
 
 > `Exec` is added here because `visibility` needs `gh repo edit`, not `gh api`. Keep the dry-run print inside `Exec` so every write path has one preview mechanism.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `go test ./internal/ghapi -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add internal/ghapi/
@@ -460,7 +460,7 @@ git commit -m "feat(ghapi): add gh api client with dry-run and 404 mapping"
 **Files:**
 - Create: `internal/ui/ui.go`
 
-- [ ] **Step 1: Write the implementation**
+- [x] **Step 1: Write the implementation**
 
 `internal/ui/ui.go`:
 
@@ -491,12 +491,12 @@ func JSON(w io.Writer, v any) error {
 }
 ```
 
-- [ ] **Step 2: Verify it compiles**
+- [x] **Step 2: Verify it compiles**
 
 Run: `go build ./internal/ui`
 Expected: no output
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add internal/ui/
@@ -512,7 +512,7 @@ git commit -m "feat(ui): add table and json renderers"
 - Create: `cmd/status.go`
 - Modify: `internal/config/assets/strings.yml`
 
-- [ ] **Step 1: Add persistent flags and shared helpers**
+- [x] **Step 1: Add persistent flags and shared helpers**
 
 In `newRootCmd()` add flags; keep `version` injection and banner untouched:
 
@@ -541,7 +541,7 @@ func asJSON(cmd *cobra.Command) bool {
 }
 ```
 
-- [ ] **Step 2: Write `cmd/status.go`**
+- [x] **Step 2: Write `cmd/status.go`**
 
 ```go
 package cmd
@@ -657,7 +657,7 @@ func statusRows(v statusView) [][2]string {
 
 `joinComma` goes in `cmd/root.go` (one-liner using `strings.Join`). Register the command in `init()`: `rootCmd.AddCommand(newStatusCmd())`.
 
-- [ ] **Step 3: Add the help strings**
+- [x] **Step 3: Add the help strings**
 
 Append to `internal/config/assets/strings.yml`:
 
@@ -667,12 +667,12 @@ cmd:
     short: "Show visibility, Pages, Actions and topics of the current repo"
 ```
 
-- [ ] **Step 4: Verify against a real repo**
+- [x] **Step 4: Verify against a real repo**
 
 Run: `just start status` (and `just start status -o json`)
 Expected: table lists repo/visibility/branch/pages/actions/topics; pages shows `disabled` for a repo without Pages.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add cmd/ internal/config/assets/strings.yml
@@ -688,7 +688,7 @@ git commit -m "feat(cmd): add status overview command"
 - Modify: `cmd/root.go` (register)
 - Modify: `internal/config/assets/strings.yml`
 
-- [ ] **Step 1: Write `cmd/visibility.go`**
+- [x] **Step 1: Write `cmd/visibility.go`**
 
 ```go
 package cmd
@@ -765,14 +765,14 @@ func (c Client) Exec(ctx context.Context, args ...string) error {
 
 `joinSpace` / `joinComma` helpers live in `cmd/root.go` wrapping `strings.Join`.
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `just start visibility -D public`
 Expected: prints `gh repo edit aric-go/ghx --visibility public --accept-visibility-change-consequences` and changes nothing.
 Run: `just start visibility`
 Expected: `already public` when it is already public.
 
-- [ ] **Step 3: Add help string + register, then commit**
+- [x] **Step 3: Add help string + register, then commit**
 
 ```yaml
 cmd:
@@ -794,7 +794,7 @@ git commit -m "feat(cmd): add visibility command"
 - Modify: `cmd/root.go` (register)
 - Modify: `internal/config/assets/strings.yml`
 
-- [ ] **Step 1: Write `cmd/pages.go`**
+- [x] **Step 1: Write `cmd/pages.go`**
 
 ```go
 package cmd
@@ -890,13 +890,13 @@ func newPagesCmd() *cobra.Command {
 }
 ```
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `just start pages status` → `disabled`
 Run: `just start pages enable -D` → prints `POST /repos/o/r/pages` + body with `source.branch=main`
 Run: `just start pages enable` twice → second prints `already enabled: <url>`
 
-- [ ] **Step 3: Add help string + register, then commit**
+- [x] **Step 3: Add help string + register, then commit**
 
 ```yaml
 cmd:
@@ -918,7 +918,7 @@ git commit -m "feat(cmd): add pages command"
 - Modify: `cmd/root.go` (register)
 - Modify: `internal/config/assets/strings.yml`
 
-- [ ] **Step 1: Write the failing test for the delta helper**
+- [x] **Step 1: Write the failing test for the delta helper**
 
 `cmd/topics_test.go`:
 
@@ -953,12 +953,12 @@ func TestApplyTopicDelta(t *testing.T) {
 }
 ```
 
-- [ ] **Step 2: Run it, expect failure**
+- [x] **Step 2: Run it, expect failure**
 
 Run: `go test ./cmd -run TestApplyTopicDelta -v`
 Expected: FAIL (undefined: applyTopicDelta)
 
-- [ ] **Step 3: Write `cmd/topics.go`**
+- [x] **Step 3: Write `cmd/topics.go`**
 
 ```go
 package cmd
@@ -1081,12 +1081,12 @@ func equalSlice(a, b []string) bool {
 }
 ```
 
-- [ ] **Step 4: Run the test**
+- [x] **Step 4: Run the test**
 
 Run: `go test ./cmd -run TestApplyTopicDelta -v`
 Expected: PASS
 
-- [ ] **Step 5: Manual check, help string, commit**
+- [x] **Step 5: Manual check, help string, commit**
 
 Run: `just start topics` / `just start topics add -n cli,golang` / repeat add → `already present`
 
@@ -1110,7 +1110,7 @@ git commit -m "feat(cmd): add topics command"
 - Modify: `cmd/root.go` (register)
 - Modify: `internal/config/assets/strings.yml`
 
-- [ ] **Step 1: Write `cmd/doctor.go`**
+- [x] **Step 1: Write `cmd/doctor.go`**
 
 Checks, each printing `ok` / `warn` / `fail`:
 
@@ -1131,12 +1131,12 @@ Implementation notes:
 - `gh auth status` writes to stderr on failure, so capture both and treat exit code as the signal.
 - exit code 2 only if gh is missing or origin cannot be parsed; auth/rate-limit issues are `warn` and still exit 0.
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `just start doctor`
 Expected: four lines, all `ok` on a healthy machine; try `PATH="" just start doctor` to see `fail` and exit 2.
 
-- [ ] **Step 3: Add help string + register, then commit**
+- [x] **Step 3: Add help string + register, then commit**
 
 ```yaml
 cmd:
@@ -1158,7 +1158,7 @@ git commit -m "feat(cmd): add doctor command"
 - Create: `llms.txt`
 - Modify: `CLAUDE.md` (architecture section)
 
-- [ ] **Step 1: Rewrite `README.md`**
+- [x] **Step 1: Rewrite `README.md`**
 
 Must contain: one-line description, install (`just install` / `go install`), a command table with aliases, and three copy-paste examples:
 
@@ -1168,20 +1168,20 @@ ghx visibility public -D
 ghx pages enable
 ```
 
-- [ ] **Step 2: Create `llms.txt`**
+- [x] **Step 2: Create `llms.txt`**
 
 Plain-text, machine-readable summary for local AI tools: project one-liner, architecture (`cmd/` + `internal/{repo,ghapi,ui}`), command surface with flags, the two correctness rules (404 = pages off, visibility needs the accept flag), and build/test commands.
 
-- [ ] **Step 3: Update `CLAUDE.md`**
+- [x] **Step 3: Update `CLAUDE.md`**
 
 Replace the template architecture section with the real one (`internal/repo`, `internal/ghapi`, `internal/ui`), note the idempotent + dry-run contract, and keep the existing conventions block untouched.
 
-- [ ] **Step 4: Final validation**
+- [x] **Step 4: Final validation**
 
 Run: `go build ./... && go test ./... && just start status`
 Expected: green, table renders.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add README.md llms.txt CLAUDE.md
