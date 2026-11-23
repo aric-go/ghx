@@ -41,6 +41,7 @@ func newRootCmd() *cobra.Command {
 
 func registerCommands(root *cobra.Command) {
 	root.AddCommand(newStatusCmd())
+	root.AddCommand(newVisibilityCmd())
 }
 
 var rootCmd = newRootCmd()
