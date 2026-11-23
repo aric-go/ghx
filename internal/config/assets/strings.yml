@@ -19,3 +19,5 @@ cmd:
     short: "Show visibility, Pages, Actions and topics of the current repo"
   visibility:
     short: "Show or change the visibility of the current repo"
+  pages:
+    short: "Show, enable or disable GitHub Pages for the current repo"

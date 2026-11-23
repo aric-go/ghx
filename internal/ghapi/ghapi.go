@@ -162,9 +162,13 @@ func indent(b []byte) string {
 	if len(b) == 0 {
 		return ""
 	}
-	var buf bytes.Buffer
-	if err := json.Indent(&buf, b, "  ", "  "); err != nil {
+	var v any
+	if err := json.Unmarshal(b, &v); err != nil {
 		return string(b)
 	}
-	return buf.String()
+	pretty, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return string(b)
+	}
+	return string(pretty)
 }
