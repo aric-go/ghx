@@ -10,5 +10,12 @@
   },
   "dependencies": {
     "husky": "^9.1.6"
-  }
+  },
+  "keywords": [
+    "ghx",
+    "idempotent",
+    "repo",
+    "github",
+    "cli"
+  ]
 }
