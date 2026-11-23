@@ -8,9 +8,9 @@
 app:
   banner: |2
     +-+-+-+
-    |G|O|C|
+    |G|H|X|
     +-+-+-+
-  welcome: "Welcome to Cli App"
+  welcome: "Welcome to GHX"
   description: "Go CLI extending gh: idempotent, batchable repo settings as code."
 version:
   help: "Show the version of the application (from nested yaml)"

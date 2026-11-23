@@ -4,7 +4,7 @@
 
 ## 项目概述
 
-这是一个基于 Cobra 构建的 Go CLI 应用，采用清晰的架构模式。项目使用 Go 1.21.0，实现了一个带配置管理的命令行界面。
+GHX 是基于 Cobra 构建的 Go CLI，在 gh（GitHub CLI）之上提供幂等、批量、声明式的仓库设置能力（visibility、Pages、topics、rulesets 等）。项目使用 Go 1.27.0，配置由 Viper 从内嵌 strings.yml 加载。
 
 ## 开发命令
 
