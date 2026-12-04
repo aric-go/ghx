@@ -21,6 +21,7 @@ go install .
 | `ghx status` | `st` | Visibility, Pages, Actions, default branch and topics of the current repo |
 | `ghx visibility [public\|private\|internal]` | `vis` | Show or change repo visibility |
 | `ghx pages [enable\|disable\|status]` | `pg` | Toggle GitHub Pages, optionally with branch/path or workflow build |
+| `ghx home [show\|<url>\|pages\|clear]` | `hp` | Show or set the repo Website; `pages` copies the Pages URL in |
 | `ghx topics [list\|add\|rm]` | `tp` | List, add or remove topics |
 | `ghx doctor` | `doc` | Check gh install, auth, origin remote and rate limit |
 
@@ -40,6 +41,12 @@ ghx pages enable                  # legacy build from main:/ by default
 ghx pages enable -t workflow      # build with a GitHub Actions workflow instead
 ghx pages disable
 
+ghx home                          # what the Website field holds now
+ghx home pages                    # Website = this repo's Pages URL
+ghx home https://example.com      # any URL
+ghx home clear                    # unset
+ghx home pages -D                 # prints the gh repo edit line
+
 ghx topics                        # cli,golang
 ghx topics add -n cli,golang
 ghx topics rm -n cli
@@ -50,6 +57,7 @@ ghx topics rm -n cli
 - **Idempotent**: already in the desired state prints `already ...` and exits 0, without sending a request.
 - **Previewable**: `-D` prints `METHOD /path` plus body, or the exact `gh repo edit` line, and never touches the network.
 - **404 means off**: `GET .../pages` returns 404 when Pages is disabled; ghx reports `disabled` rather than failing.
+- **`home pages` needs a live Pages**: when Pages is disabled it tells you to run `ghx pages enable` instead of writing a guessed URL.
 - **Visibility needs the accept flag**: writes go through `gh repo edit --visibility X --accept-visibility-change-consequences`.
 - **Exit codes**: `0` success or already desired · `1` usage error · `2` gh or API failure.
 

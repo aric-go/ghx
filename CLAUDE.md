@@ -65,7 +65,7 @@ go mod verify
 - `main.go` - 入口，调用 `cmd.Execute()`
 - `cmd/` - Cobra 命令定义
   - `root.go` - 根命令、全局 flag（`-D` / `-o` / `-R`）、`registerCommands`
-  - `status.go` / `visibility.go` / `pages.go` / `topics.go` / `doctor.go` - 五个仓库级命令
+  - `status.go` / `visibility.go` / `pages.go` / `home.go` / `topics.go` / `doctor.go` - 六个仓库级命令
 - `internal/repo/` - origin 解析（scp-like / https / ssh://，含 Enterprise host）
 - `internal/ghapi/` - 唯一 shell out 到 `gh` 的地方：`JSON` / `Mutate` / `Exec`、dry-run、404→`ErrNotFound`
 - `internal/ui/` - 表格与 JSON 渲染

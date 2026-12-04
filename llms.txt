@@ -11,6 +11,7 @@ COMMANDS (all act on the current repo, overridable with -R owner/repo)
   ghx status                        alias st   -o json supported
   ghx visibility [public|private|internal]   alias vis
   ghx pages [enable|disable|status]          alias pg   flags -b branch -p path -t legacy|workflow
+  ghx home [show|<url>|pages|clear]          alias hp   pages = this repo's Pages URL
   ghx topics [list|add|rm]                   alias tp   flag -n/--names (StringSlice)
   ghx doctor                        alias doc
 
@@ -28,7 +29,9 @@ ARCHITECTURE
   cmd/*.go        flags + noop decision only; no HTTP in command bodies
 
 HARD RULES
-  - gh api JSON only; never parse gh human output. Exception: visibility must use
+  - gh api JSON only; never parse gh human output. Exceptions that must use gh repo edit:
+    visibility (--visibility X --accept-visibility-change-consequences) and
+    home (--homepage <url>; empty string clears it).
     "gh repo edit <o/r> --visibility X --accept-visibility-change-consequences".
   - GET repos/o/r/pages returns 404 when Pages is off; render "disabled", not an error.
     Same for repos/o/r/actions/permissions.

@@ -21,6 +21,8 @@ cmd:
     short: "Show or change the visibility of the current repo"
   pages:
     short: "Show, enable or disable GitHub Pages for the current repo"
+  home:
+    short: "Show or set the repo website (homepage), e.g. to its Pages URL"
   topics:
     short: "List, add or remove topics of the current repo"
   doctor:

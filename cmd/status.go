@@ -14,6 +14,7 @@ type statusView struct {
 	Repo          string   `json:"repo"`
 	Visibility    string   `json:"visibility"`
 	DefaultBranch string   `json:"default_branch"`
+	Homepage      string   `json:"homepage,omitempty"`
 	Pages         string   `json:"pages"`
 	PagesURL      string   `json:"pages_url,omitempty"`
 	Actions       string   `json:"actions"`
@@ -37,12 +38,14 @@ func newStatusCmd() *cobra.Command {
 			var settings struct {
 				Visibility    string `json:"visibility"`
 				DefaultBranch string `json:"default_branch"`
+				Homepage      string `json:"homepage"`
 			}
 			if err := c.JSON(ctx, ref.Path(""), &settings); err != nil {
 				return err
 			}
 			view.Visibility = settings.Visibility
 			view.DefaultBranch = settings.DefaultBranch
+			view.Homepage = settings.Homepage
 
 			var pages struct {
 				HTMLURL string `json:"html_url"`
@@ -95,11 +98,16 @@ func statusRows(v statusView) [][2]string {
 	if v.PagesURL != "" {
 		pages += " (" + v.PagesURL + ")"
 	}
+	homepage := v.Homepage
+	if homepage == "" {
+		homepage = "(unset)"
+	}
 	return [][2]string{
 		{"repo", v.Repo},
 		{"visibility", v.Visibility},
 		{"default branch", v.DefaultBranch},
 		{"pages", pages},
+		{"homepage", homepage},
 		{"actions", v.Actions},
 		{"topics", topics},
 	}
