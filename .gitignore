@@ -15,3 +15,7 @@ package-lock.json
 # python cache
 __pycache__
 dist
+
+# rspress
+doc_build
+.rspress

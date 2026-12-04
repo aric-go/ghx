@@ -1,0 +1,11 @@
+[
+  {
+    "text": "指南",
+    "link": "/guide/getting-started",
+    "activeMatch": "^/guide/"
+  },
+  {
+    "text": "GitHub",
+    "link": "https://github.com/aric-go/ghx"
+  }
+]

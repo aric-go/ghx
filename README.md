@@ -61,6 +61,10 @@ ghx topics rm -n cli
 - **Visibility needs the accept flag**: writes go through `gh repo edit --visibility X --accept-visibility-change-consequences`.
 - **Exit codes**: `0` success or already desired · `1` usage error · `2` gh or API failure.
 
+## Docs
+
+Full documentation: <https://aric-go.github.io/ghx/>
+
 ## Develop
 
 ```bash

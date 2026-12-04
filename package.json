@@ -6,7 +6,10 @@
   "license": "MIT",
   "scripts": {
     "prepare": "husky",
-    "release": "release-it"
+    "release": "release-it",
+    "docs": "rspress dev __sites__ --base /ghx/",
+    "docs:build": "rspress build __sites__ --base /ghx/",
+    "docs:preview": "rspress preview __sites__ --base /ghx/"
   },
   "dependencies": {
     "husky": "^9.1.6"

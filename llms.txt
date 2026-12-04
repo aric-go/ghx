@@ -46,6 +46,12 @@ TEMPLATE CONVENTIONS
   version injected by -ldflags -X cmd.version; build via justfile; tests table-driven,
   offline, gh faked through ghapi.Runner.
 
+DOCS
+  __sites__/       Rspress docs source (no local Node deps)
+  pnpm docs        dev server; needs global @rspress/core
+  pnpm docs:build  build to doc_build/ with base /ghx/
+  Published at https://aric-go.github.io/ghx/
+
 BUILD AND TEST
   just start status
   go test ./...
