@@ -22,8 +22,7 @@ just macos-build
 | --- | --- | --- |
 | `ghx status` | `st` | 查看可见性、Pages、Actions、默认分支与 topics |
 | `ghx visibility [public\|private\|internal]` | `vis` | 查看或修改可见性 |
-| `ghx pages [enable\|disable\|status]` | `pg` | 管理 Pages，`-t workflow` 使用 Actions 构建 |
-| `ghx home [show\|<url>\|pages\|clear]` | `hp` | 查看或设置 Website |
+| `ghx pages [enable\|disable\|status\|home\|<url>\|clear]` | `pg` | 管理 Pages 与 Website，`home` 用 Pages URL |
 | `ghx topics [list\|add\|rm]` | `tp` | 管理 topics |
 | `ghx doctor` | `doc` | 检查 gh、认证、origin 与速率限制 |
 
@@ -55,27 +54,29 @@ ghx visibility public -D        # 只打印 gh repo edit 命令，不执行
 ### pages
 
 ```sh
+ghx pages                              # Pages 状态 + Website
 ghx pg status                          # 查看状态与 URL
 ghx pages status -o json               # JSON 输出
-ghx pages enable -t workflow           # 交给 GitHub Actions 构建
 ghx pages enable -t legacy -b main -p /  # 从 main:/ 构建
+ghx pages enable -b main -p /docs       # 从 main:/docs 构建
+ghx pages enable -b gh-pages            # 从 gh-pages:/ 构建
+ghx pages enable -t workflow           # 切换为 GitHub Actions 构建
 ghx pages disable                      # 关闭 Pages
-ghx pages enable -t workflow -D        # 预览要发送的 POST body
+ghx pages enable -b main -p /docs -D   # 预览要发送的 PATCH body
 ```
 
-`-t` 默认是 `legacy`；`-b` / `-p` 只对 legacy 生效。未开启 Pages 时 `status` 输出 `disabled`。
+`-t` 默认是 `legacy`；`-b` / `-p` 只对 legacy 生效。Pages 已开启时，显式传 `-b` / `-p` / `-t` 会用 `PATCH .../pages` 切换来源；来源一致则输出 `already enabled`，不带这些参数则保持现状。未开启 Pages 时 `status` 输出 `disabled`。
 
-### home
+Website 也由 `pages` 管理：
 
 ```sh
-ghx home                        # 查看当前 Website
-ghx hp pages                    # 把 Website 设为本仓库 Pages URL
-ghx home https://example.com    # 设为任意 URL
-ghx home clear                  # 清空 Website
-ghx home pages -D               # 预览 gh repo edit 命令
+ghx pages home                  # 把 Website 设为本仓库 Pages URL
+ghx pages https://example.com   # 设为任意 URL
+ghx pages clear                 # 清空 Website
+ghx pages home -D               # 预览 gh repo edit 命令
 ```
 
-`pages` 要求 Pages 已开启且已有 URL，否则会提示先执行 `ghx pages enable`。比较 URL 时忽略结尾斜杠，不会反复写入。
+`home` 要求 Pages 已开启且已有 URL，否则会提示先执行 `ghx pages enable`。比较 URL 时忽略结尾斜杠，不会反复写入。
 
 ### topics
 

@@ -10,8 +10,9 @@ main.go -> cmd.Execute(); commands registered in cmd/registerCommands.
 COMMANDS (all act on the current repo, overridable with -R owner/repo)
   ghx status                        alias st   -o json supported
   ghx visibility [public|private|internal]   alias vis
-  ghx pages [enable|disable|status]          alias pg   flags -b branch -p path -t legacy|workflow
-  ghx home [show|<url>|pages|clear]          alias hp   pages = this repo's Pages URL
+  ghx pages [enable|disable|status|home|<url>|clear]  alias pg  flags -b branch -p path -t legacy|workflow
+    enable: POST when off; explicit -b/-p/-t switches source via PATCH when already on
+    home = use this repo's Pages URL as Website; <url> = set Website; clear = unset Website
   ghx topics [list|add|rm]                   alias tp   flag -n/--names (StringSlice)
   ghx doctor                        alias doc
 
@@ -31,10 +32,12 @@ ARCHITECTURE
 HARD RULES
   - gh api JSON only; never parse gh human output. Exceptions that must use gh repo edit:
     visibility (--visibility X --accept-visibility-change-consequences) and
-    home (--homepage <url>; empty string clears it).
+    Website (--homepage <url>; empty string clears it).
     "gh repo edit <o/r> --visibility X --accept-visibility-change-consequences".
   - GET repos/o/r/pages returns 404 when Pages is off; render "disabled", not an error.
     Same for repos/o/r/actions/permissions.
+  - Pages source changes use PATCH /repos/o/r/pages with {source:{branch,path}} or
+    {build_type:"workflow"}; normalize docs, /docs and /docs/ to /docs before comparing.
   - Idempotent: desired == current -> "already <state>", exit 0, zero requests.
   - Dry-run: zero network, print "METHOD /path" + indented body.
   - Exit codes: 0 ok/noop, 1 usage, 2 gh or API failure.

@@ -65,7 +65,7 @@ go mod verify
 - `main.go` - 入口，调用 `cmd.Execute()`
 - `cmd/` - Cobra 命令定义
   - `root.go` - 根命令、全局 flag（`-D` / `-o` / `-R`）、`registerCommands`
-  - `status.go` / `visibility.go` / `pages.go` / `home.go` / `topics.go` / `doctor.go` - 六个仓库级命令
+  - `status.go` / `visibility.go` / `pages.go` / `topics.go` / `doctor.go` - 五个仓库级命令（Website 读写合并进 `pages`）
 - `internal/repo/` - origin 解析（scp-like / https / ssh://，含 Enterprise host）
 - `internal/ghapi/` - 唯一 shell out 到 `gh` 的地方：`JSON` / `Mutate` / `Exec`、dry-run、404→`ErrNotFound`
 - `internal/ui/` - 表格与 JSON 渲染
@@ -90,6 +90,7 @@ go mod verify
 - 幂等：目标状态等于当前状态时打印 `already ...` 并退出 0，不发请求
 - `-D` 酷跑：只打印请求，零网络
 - `404` 即未开启：`GET .../pages` 与 `.../actions/permissions` 的 404 视为 disabled
+- Pages 来源切换：`pages enable` 显式传 `-b` / `-p` / `-t` 时用 `PATCH .../pages` 收敛；不带参数时已开启即 noop
 - visibility 必须走 `gh repo edit ... --accept-visibility-change-consequences`
 - 退出码：0 成功/已是目标状态，1 参数错误，2 gh 或 API 失败
 - 不做批量、不做 `ghx.yaml` 声明式收敛
